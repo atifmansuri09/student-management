@@ -13,4 +13,12 @@ class StudentController extends Controller
             'marks' => 85
         ]);
     }
+    public function students(){
+        $students = [
+            ['name'=>'John','course'=>'PHP','marks'=>80],
+            ['name'=>'Alex','course'=>'Laravel','marks'=>90],
+            ['name'=>'Sara','course'=>'Python','marks'=>85]
+        ];
+        return view('students.students',compact('students'));
+    }
 }

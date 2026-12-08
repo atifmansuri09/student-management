@@ -24,7 +24,7 @@ Route::get('/student/{id}/{name}',function($id,$name){
     return "Student ID : ".$id . "<br>Name : ".$name;
 })->name('student');
 
-Route::get('/students',[StudentController::class,'index']);
+Route::get('/students',[StudentController::class,'students']);
 
 Route::get('/principal',[PrincipalController::class,'index']);
 
