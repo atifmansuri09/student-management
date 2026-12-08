@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 class StudentController extends Controller
 {
     public function index(){
-        return "Welcome to Student Controller";
+        $name = 'Eren';
+        $course = 'Laravel';
+        $marks = 90;
+        return view('students.index',compact('name','course','marks'));
     }
 }

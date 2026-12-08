@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PrincipalController;
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,3 +25,10 @@ Route::get('/student/{id}/{name}',function($id,$name){
 })->name('student');
 
 Route::get('/students',[StudentController::class,'index']);
+
+Route::get('/principal',[PrincipalController::class,'index']);
+
+Route::get('/student/{id}/{name}/{age}/{gender}',function($id,$name,$age,$gender){
+    return "Student ID : ".$id."<br>"."Name : ".$name."<br>"
+    ."Age : ".$age."<br>"."Gender : ".$gender."<br>";
+})->name('student');
