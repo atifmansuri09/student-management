@@ -1,5 +1,7 @@
 <?php
 namespace App\Http\Controllers;
+
+use Illuminate\Http\Client\Request;
 class StudentController extends Controller
 {
     public function index()
@@ -40,6 +42,7 @@ class StudentController extends Controller
             $students,
             fn($student) => $student['marks'] >= 40
         ));
+
         $failedStudents = $totalStudents - $passedStudents;
         return view('students.index', compact(
             'students',
@@ -47,5 +50,33 @@ class StudentController extends Controller
             'passedStudents',
             'failedStudents'
         ));
+    }
+
+    // Display registration form
+    public function create()
+    {
+        return view('students.create');
+    }
+    // Process registration form
+    public function store(Request $request)
+    {
+        // Validate submitted data
+        $validated = $request->validate([
+            'name' => 'required|string|min:3|max:100',
+            'email' => 'required|email',
+            'phone' => 'required|digits:10',
+            'course' => 'required|string',
+            'marks' => 'required|integer|between:0,100',
+        ]);
+        // Only validated data is processed
+        $data = $request->only([
+            'name',
+            'email',
+            'phone',
+            'course',
+            'marks'
+        ]);
+        // Return confirmation page
+        return view('students.success', compact('data'));
     }
 }

@@ -5,7 +5,8 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\StudentController;
 
 //Home
-Route::get('/',[StudentController::class,'index'])->name('home');
+Route::get('/',[PageController::class,'home'])
+->name('home');
 
 // Students
 Route::get('/students', [StudentController::class, 'index'])
@@ -18,4 +19,12 @@ Route::get('/about', [PageController::class, 'about'])
 // Contact
 Route::get('/contact', [PageController::class, 'contact'])
 ->name('contact');
+
+// Display registration form
+Route::get('/students/create',[StudentController::class, 'create']
+)->name('students.create');
+
+// Process registration form
+Route::post('/students',[StudentController::class, 'store']
+)->name('students.store');
 
